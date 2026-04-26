@@ -1,0 +1,9 @@
+[package]
+name = "ictext"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+iced = {version = "0.14.0", features = ["highlighter","debug", "tokio", "wgpu", "tiny-skia", "crisp", "web-colors", "thread-pool", "linux-theme-detection", "x11", "wayland", "fira-sans", "hot"]}
+rfd = "0.17.2"
+tokio = {version = "1.52.1", features = ["fs"] }
