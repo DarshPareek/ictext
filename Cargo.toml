@@ -3,7 +3,18 @@ name = "ictext"
 version = "0.1.0"
 edition = "2024"
 
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+
 [dependencies]
 iced = {version = "0.14.0", features = ["highlighter","debug", "tokio", "wgpu", "tiny-skia", "crisp", "web-colors", "thread-pool", "linux-theme-detection", "x11", "wayland", "fira-sans", "hot"]}
 rfd = "0.17.2"
-tokio = {version = "1.52.1", features = ["fs"] }
+tokio-fs-ext = {version = "*" }
+
+
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = ["-O", "--enable-bulk-memory", "--enable-nontrapping-float-to-int"]
+
+[package.metadata.wasm-pack.profile.dev]
+wasm-opt = ["-O", "--enable-bulk-memory", "--enable-nontrapping-float-to-int"]
